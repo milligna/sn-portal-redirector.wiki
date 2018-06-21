@@ -1,4 +1,4 @@
-````# Welcome to the sn-portal-redirector wiki!
+# Welcome to the sn-portal-redirector wiki!
 
 The SN portal Redirector application is intended to replace the OOTB "SPEntryPage" script include with functionality that will allow multiple Portals to co-exist within ServiceNow, and will use a number of "Redirect Condition rules" to run whenever a user logs in. This app is provided free of charge, with no support and I can't be held liable for anything that goes wrong in your unique instance.  I hope you get value, but please use it only at your own risk!
 
@@ -37,18 +37,28 @@ In order to replace SPEntryPage, you'll need to clone your own version of SPEntr
 # Rule Table Query Utilities (PRRPortalRuleUtils)
 This Script Include is the query engine behind the Rule Table.  It has 4 Functions available:
 
-**getRedirectRule();   **          _//-- Returns the Object of the first matching Redirect rule for the current user_
-**getRedirectRule().name;**        _//-- Returns the name of the Redirect Rule from above_
-**getRedirectType(); **            _//-- Returns the rule's redirect type (platform_ui or portal)_
-**getRedirectPortalSuffix();**     _//-- Returns the Portal suffix from the Portal Record_
-**getRedirectPortalObject();**    _//-- Returns the Portal Object itself (in case you wanted another attribute of that portal)_
+`getRedirectRule();`
+`-- Returns the Object of the first matching Redirect rule for the current user`
+
+`getRedirectRule().name;`
+`-- Returns the name of the Redirect Rule from above`
+
+`getRedirectType();`
+`-- Returns the rule's redirect type (platform_ui or portal)`
+
+`getRedirectPortalSuffix();`
+`-- Returns the Portal suffix from the Portal Record`
+
+`getRedirectPortalObject();`
+`-- Returns the Portal Object itself (in case you wanted another attribute of that portal)`
 
 These functions can be called independently if you have a use case for them, otherwise they are configured in the PRRSPEntryPageScoped Sample script Include that I've written.
 
 Syntax to call the functions in the Script include (for those who haven't dealt with scoped apps much) requires the namespace of the scoped app to be appended:
 
-var portalRules = new x_17973_conditiona.PRRPortalRuleUtils();
-portalRules.getRedirectRule();      
+`var portalRules = new x_17973_conditiona.PRRPortalRuleUtils();`
+
+`portalRules.getRedirectRule();  `    
 
 This was written in a personal instance - I may at some point replatform to a TPP developer instance to get a nicer namespace, but it's likely I'll leave it as-is.        
 
