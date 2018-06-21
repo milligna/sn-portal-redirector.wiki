@@ -37,11 +37,11 @@ In order to replace SPEntryPage, you'll need to clone your own version of SPEntr
 # Rule Table Query Utilities (PRRPortalRuleUtils)
 This Script Include is the query engine behind the Rule Table.  It has 4 Functions available:
 
-getRedirectRule();             //-- Returns the Object of the first matching Redirect rule for the current user
-getRedirectRule().name;        //-- Returns the name of the Redirect Rule from above
-getRedirectType();             //-- Returns the rule's redirect type (platform_ui or portal)
-getRedirectPortalSuffix();     //-- Returns the Portal suffix from the Portal Record
-getRedirectPortalObject();     //-- Returns the Portal Object itself (in case you wanted another attribute of that portal)
+**getRedirectRule();    **         _//-- Returns the Object of the first matching Redirect rule for the current user_
+**getRedirectRule().name;  **      _//-- Returns the name of the Redirect Rule from above_
+**getRedirectType();     **        _//-- Returns the rule's redirect type (platform_ui or portal)_
+**getRedirectPortalSuffix();**     _//-- Returns the Portal suffix from the Portal Record_
+**getRedirectPortalObject(); **    _//-- Returns the Portal Object itself (in case you wanted another attribute of that portal)_
 
 These functions can be called independently if you have a use case for them, otherwise they are configured in the PRRSPEntryPageScoped Sample script Include that I've written.
 
